@@ -2,27 +2,20 @@ package com.gdguard.launcher
 
 import java.io.File
 import java.io.IOException
-import java.util.concurrent.TimeUnit
 
-/**
- * Acceso root OPCIONAL mediante `su`. La app funciona sin esto.
- * Sin root real (uid=0) nada de aquí tiene efecto: [isAvailable] devuelve false.
- */
 object RootShell {
 
     data class Result(val exit: Int, val out: String)
 
-    /** Ejecuta un comando como root. Devuelve stdout+stderr. Nunca lanza excepción. */
-    fun run(cmd: String, timeoutSec: Long = 15): Result {
+    /** Ejecuta un comando con `su -c` y devuelve código de salida y stdout+stderr. */
+    fun run(cmd: String): Result {
         return try {
-            val p = ProcessBuilder("su", "-c", cmd).redirectErrorStream(true).start()
-            val out = p.inputStream.bufferedReader().readText()
-            if (p.waitFor(timeoutSec, TimeUnit.SECONDS)) {
-                Result(p.exitValue(), out)
-            } else {
-                p.destroyForcibly()
-                Result(-1, "tiempo de espera agotado")
-            }
+            val p = ProcessBuilder("su", "-c", cmd)
+                .redirectErrorStream(true)
+                .start()
+            val out = p.inputStream.bufferedReader().use { it.readText() }
+            val code = p.waitFor()
+            Result(code, out.trim())
         } catch (e: Exception) {
             Result(-1, e.message ?: e.toString())
         }
@@ -38,7 +31,7 @@ object RootShell {
     @Throws(IOException::class)
     fun catTo(path: String, dest: File) {
         val p = ProcessBuilder("su", "-c", "cat '$path'")
-            .redirectError(ProcessBuilder.Redirect.DISCARD)
+            .redirectError(ProcessBuilder.Redirect.to(File("/dev/null")))
             .start()
         p.inputStream.use { input ->
             dest.outputStream().use { output -> input.copyTo(output) }
