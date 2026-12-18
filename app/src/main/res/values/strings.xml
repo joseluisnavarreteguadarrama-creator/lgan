@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GD Guardián</string>
+    <string name="title">GD Guardián</string>
+
+    <string name="btn_launch">Abrir Geometry Dash</string>
+    <string name="btn_guard_start">Activar guardián (respaldar al cerrar el juego)</string>
+    <string name="btn_guard_stop">Desactivar guardián</string>
+    <string name="btn_backup_now">Respaldar ahora</string>
+    <string name="btn_restore_last">Restaurar último guardado</string>
+    <string name="btn_restore">Restaurar</string>
+    <string name="btn_open_settings">Abrir ajustes</string>
+    <string name="btn_try_anyway">Intentar de todas formas</string>
+
+    <string name="sec_access">Accesos y permisos</string>
+    <string name="btn_all_files">Conceder acceso a todos los archivos</string>
+    <string name="btn_usage">Conceder acceso de uso (detectar cierre)</string>
+    <string name="btn_pick_folder">Conceder carpeta del juego (SAF)</string>
+    <string name="sw_root">Modo root (opcional)</string>
+
+    <string name="sec_backups">Respaldos</string>
+    <string name="btn_diag">Ejecutar diagnóstico</string>
+
+    <string name="msg_not_installed">Geometry Dash (%1$s) no está instalado en este dispositivo.</string>
+    <string name="msg_backing_up">Respaldando…</string>
+    <string name="msg_restoring">Restaurando…</string>
+    <string name="msg_diag_running">Ejecutando diagnóstico…</string>
+    <string name="msg_no_backups">Aún no hay respaldos. Pulsa «Respaldar ahora» o activa el guardián.</string>
+    <string name="msg_guard_on">Guardián activado. Abre el juego desde esta app o desde donde quieras: respaldaré cuando pase a segundo plano.</string>
+    <string name="msg_guard_off">Guardián desactivado.</string>
+    <string name="msg_storage_ok">Ya tienes acceso a los archivos.</string>
+    <string name="msg_no_settings_screen">Este sistema no tiene la pantalla de ajustes necesaria. Concede el permiso desde Ajustes → Apps manualmente.</string>
+    <string name="msg_no_picker">Este sistema no incluye el selector de carpetas (DocumentsUI); no se puede usar SAF.</string>
+    <string name="msg_root_ok">Root disponible (uid=0). Se intentará leer /data/data/com.robtopx.geometryjump.</string>
+    <string name="msg_root_missing">No hay root real: el comando su no existe o no concede uid=0. La app seguirá funcionando sin root.</string>
+    <string name="msg_saf_cancelled">No se concedió ninguna carpeta. Desde Android 11 el selector bloquea Android/data de otras apps y desde Android 13 lo bloquea del todo: si el botón «Usar esta carpeta» salía gris o no podías entrar a la carpeta, es una restricción del sistema, no un fallo de la app. Alternativas: modo root o la nube de RobTop.</string>
+
+    <string name="dlg_usage_title">Falta el acceso de uso</string>
+    <string name="dlg_usage_msg">Para saber cuándo Geometry Dash pasa a segundo plano, Android exige el permiso «Acceso de uso». En la siguiente pantalla busca «GD Guardián» y actívalo.</string>
+    <string name="dlg_saf13_title">Android 13 o superior</string>
+    <string name="dlg_saf13_msg">Desde Android 13 el selector de archivos del sistema bloquea la carpeta Android/data de otras apps: el botón «Usar esta carpeta» aparecerá desactivado o no podrás entrar. Puedes intentarlo, pero lo más probable es que no funcione. Alternativas: modo root, o respaldar en la nube de RobTop.</string>
+    <string name="dlg_restore_title">Restaurar respaldo</string>
+    <string name="dlg_restore_last_msg">Se restaurará el respaldo más reciente. Cierra Geometry Dash antes. Tu estado actual se guardará en _prerestore.</string>
+    <string name="dlg_restore_one_msg">Se restaurará %1$s. Cierra Geometry Dash antes. Tu estado actual se guardará en _prerestore.</string>
+
+    <string name="notif_channel">Guardián de progreso</string>
+    <string name="notif_title">GD Guardián activo</string>
+    <string name="notif_watching">Vigilando Geometry Dash…</string>
+</resources>

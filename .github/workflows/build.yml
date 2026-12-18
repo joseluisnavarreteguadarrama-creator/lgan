@@ -1,0 +1,49 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Gradle 7.5 (sin wrapper)
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-7.5-bin.zip -O /tmp/gradle-7.5-bin.zip
+          sudo unzip -q /tmp/gradle-7.5-bin.zip -d /opt
+          echo "/opt/gradle-7.5/bin" >> "$GITHUB_PATH"
+
+      - name: Asegurar Android SDK 33 y build-tools
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKM" ]; then
+            yes | "$SDKM" --licenses > /dev/null || true
+            "$SDKM" --install "platforms;android-33" "build-tools;30.0.3" > /dev/null || echo "(aviso) sdkmanager no pudo instalar; Gradle lo intentara solo"
+          else
+            echo "(aviso) sdkmanager no encontrado; se usa el SDK preinstalado"
+          fi
+
+      - name: Version de Gradle
+        run: gradle --version
+
+      - name: Compilar APK debug
+        run: gradle assembleDebug --stacktrace
+
+      - name: Subir APK como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GDGuardian-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
